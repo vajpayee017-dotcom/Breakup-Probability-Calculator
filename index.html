@@ -424,7 +424,8 @@
   </div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxBcz_naI4ZoHk6aNay4kJRpT7g56RiS-fwSMPjWypP03FVGb4-gIMw7wMVvtWkIOXkLw/exec";
+    const SITE_VERSION = "site-v4-visitor-id";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxMxtR3LXel73EFV2INYhSOMgGnrq0jbsRte_on-IRT2pQMS3ZATSgGHiLhvjMlG0wfUg/exec";
 
     const coef = {
       intercept: 0.9323449,
@@ -588,13 +589,14 @@
         return;
       }
 
-      if (!GOOGLE_SCRIPT_URL) {
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "PASTE_YOUR_NEW_WEB_APP_URL_HERE") {
         status.textContent = "Calculated. Add your Google Apps Script URL to enable data collection.";
         return;
       }
 
       const payload = {
         timestamp: new Date().toISOString(),
+        site_version: SITE_VERSION,
         visitor_id: getVisitorId(),
         ...inputs,
         probability_1y: Number(probs.p1.toFixed(6)),
@@ -605,11 +607,10 @@
       fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       })
         .then(() => {
-          status.textContent = "Calculated and anonymous response submitted.";
+          status.textContent = `Calculated and submitted. Visitor ID: ${payload.visitor_id}`;
         })
         .catch(() => {
           status.textContent = "Calculated, but response could not be submitted.";
