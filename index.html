@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relationship Survival Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      color: #000;
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+    }
+
+    .page {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 8px 24px;
+    }
+
+    .header {
+      padding: 8px 10px;
+      margin: 0 -8px 10px;
+      border-top: 1px solid #99b3d1;
+      border-bottom: 1px solid #00264d;
+      background: #064a8a;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .header p {
+      margin: 2px 0 0;
+      color: #eee;
+      font-size: 12px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+    }
+
+    .panel {
+      border: 1px solid #888;
+      border-radius: 0;
+      background: #fff;
+    }
+
+    .form-panel {
+      padding: 0 8px 10px;
+      background: #fff4d6;
+    }
+
+    .result-panel {
+      padding: 0 8px 10px;
+      min-height: 360px;
+    }
+
+    h2, h3 {
+      margin: 0 -8px 10px;
+      padding: 5px 7px;
+      font-size: 18px;
+      color: #fff;
+      background: #064a8a;
+      border-top: 1px solid #3f78ad;
+      border-bottom: 1px solid #003366;
+    }
+
+    h3 {
+      margin-top: 10px;
+      margin-bottom: 8px;
+      padding: 4px 7px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #c9aa72;
+      margin: 9px 0;
+    }
+
+    label {
+      display: block;
+      margin: 0 0 3px;
+      color: #222;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .field {
+      margin-bottom: 8px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      box-sizing: border-box;
+      height: 27px;
+      border: 1px solid #888;
+      border-radius: 0;
+      background: #fff;
+      font-size: 12px;
+      padding: 3px 5px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    .range-value {
+      font-weight: 700;
+      color: #8a4a00;
+    }
+
+    .choice-row label {
+      display: inline-block;
+      margin-right: 10px;
+      font-weight: 400;
+      font-size: 12px;
+    }
+
+    .button {
+      width: 100%;
+      border: 1px solid #a56500;
+      border-radius: 0;
+      background: #f6b23c;
+      color: #111;
+      font-weight: 700;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: #e39a1d;
+    }
+
+    .placeholder {
+      padding: 12px;
+      color: #555;
+      text-align: center;
+      border: 1px solid #ccc;
+      background: #eee;
+    }
+
+    .result-table {
+      margin: 6px 0 10px;
+      border-top: 1px solid #999;
+      border-left: 1px solid #999;
+    }
+
+    .result-row {
+      display: grid;
+      grid-template-columns: 1fr 150px;
+      min-height: 34px;
+      border-right: 1px solid #999;
+      border-bottom: 1px solid #999;
+      background: #fff;
+    }
+
+    .result-label {
+      padding: 7px;
+      color: #222;
+      font-size: 13px;
+      font-weight: 700;
+      background: #eee;
+    }
+
+    .result-value {
+      padding: 7px;
+      text-align: right;
+      font-size: 20px;
+      line-height: 1.1;
+      font-weight: 700;
+      color: #9a4d00;
+      border-left: 1px solid #999;
+    }
+
+    .primary .result-label {
+      background: #f8df9d;
+    }
+
+    .primary {
+      background: #fff4d6;
+    }
+
+    .risk-box {
+      margin-top: 8px;
+      padding: 8px;
+      border: 1px solid #9bb7d3;
+      border-left: 5px solid #064a8a;
+      background: #eaf2fb;
+    }
+
+    .risk-pill {
+      display: inline-block;
+      min-height: 20px;
+      padding: 2px 6px;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 11px;
+      border: 1px solid currentColor;
+    }
+
+    .risk-low {
+      color: #065f46;
+      background: #d1fae5;
+    }
+
+    .risk-moderate {
+      color: #92400e;
+      background: #fef3c7;
+    }
+
+    .risk-high {
+      color: #9f1239;
+      background: #ffe4e6;
+    }
+
+    .source-note {
+      margin-top: 12px;
+      padding-top: 7px;
+      border-top: 1px solid #ccc;
+      color: #555;
+      font-size: 11px;
+    }
+
+    .status {
+      margin-top: 8px;
+      color: #555;
+      font-size: 11px;
+    }
+
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .result-row {
+        grid-template-columns: 1fr 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>Relationship Survival Calculator</h1>
+      <p>Based on Stanford's How Couples Meet and Stay Together study (2017-2022)</p>
+    </div>
+
+    <div class="layout">
+      <form class="panel form-panel" id="calculator-form">
+        <h3>Mode</h3>
+        <div class="field">
+          <label>Select your context</label>
+          <div class="choice-row">
+            <label><input type="radio" name="mode" value="us" checked> United States (USD)</label>
+            <label><input type="radio" name="mode" value="in"> India (INR)</label>
+          </div>
+        </div>
+
+        <hr>
+        <h3>About You</h3>
+
+        <div class="field">
+          <label for="age">Your age: <span class="range-value" id="age-value">28</span></label>
+          <input type="range" id="age" min="18" max="80" value="28">
+        </div>
+
+        <div class="field">
+          <label>Your gender</label>
+          <div class="choice-row">
+            <label><input type="radio" name="gender" value="1" checked> Male</label>
+            <label><input type="radio" name="gender" value="2"> Female</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="education">Your highest education level</label>
+          <select id="education">
+            <option value="1">Less than high school</option>
+            <option value="2">High school</option>
+            <option value="3">Some college</option>
+            <option value="4" selected>Bachelor's degree</option>
+            <option value="5">Master's degree</option>
+            <option value="6">Doctorate / Professional</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="income" id="income-label">Household income (USD)</label>
+          <select id="income"></select>
+        </div>
+
+        <hr>
+        <h3>About Your Relationship</h3>
+
+        <div class="field">
+          <label>Are you married?</label>
+          <div class="choice-row">
+            <label><input type="radio" name="married" value="1"> Yes</label>
+            <label><input type="radio" name="married" value="0" checked> No, but in a relationship</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Do you live together?</label>
+          <div class="choice-row">
+            <label><input type="radio" name="live_together" value="1" checked> Yes</label>
+            <label><input type="radio" name="live_together" value="0"> No</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="duration">How long have you been together (years): <span class="range-value" id="duration-value">2</span></label>
+          <input type="range" id="duration" min="0" max="40" value="2" step="0.5">
+        </div>
+
+        <div class="field">
+          <label for="age_when_met">How old were you when you met: <span class="range-value" id="age-when-met-value">22</span></label>
+          <input type="range" id="age_when_met" min="13" max="60" value="22">
+        </div>
+
+        <div class="field">
+          <label for="rel_quality">How would you describe your relationship quality?</label>
+          <select id="rel_quality">
+            <option value="1">Excellent</option>
+            <option value="2" selected>Good</option>
+            <option value="3">Fair</option>
+            <option value="4">Poor</option>
+            <option value="5">Very Poor</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sex_frequency">How often do you have sex?</label>
+          <select id="sex_frequency">
+            <option value="1">More than once a week</option>
+            <option value="2" selected>Once a week</option>
+            <option value="3">2-3 times a month</option>
+            <option value="4">Once a month or less</option>
+            <option value="5">Not at all</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="times_married">How many times have you been married?</label>
+          <input type="number" id="times_married" min="0" max="5" step="1" value="0">
+        </div>
+
+        <div class="field">
+          <label>Do you have infant children together?</label>
+          <div class="choice-row">
+            <label><input type="radio" name="infant_children" value="1"> Yes</label>
+            <label><input type="radio" name="infant_children" value="0" checked> No</label>
+          </div>
+        </div>
+
+        <hr>
+        <h3>Your Background</h3>
+
+        <div class="field">
+          <label>Did you attend the same college?</label>
+          <div class="choice-row">
+            <label><input type="radio" name="same_college" value="1"> Yes</label>
+            <label><input type="radio" name="same_college" value="0" checked> No</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Did you grow up in the same city?</label>
+          <div class="choice-row">
+            <label><input type="radio" name="same_city" value="1"> Yes</label>
+            <label><input type="radio" name="same_city" value="0" checked> No</label>
+          </div>
+        </div>
+
+        <hr>
+        <h3>How Did You Meet?</h3>
+
+        <div class="field">
+          <label for="how_met">How did you meet your partner?</label>
+          <select id="how_met">
+            <option value="online">Online / dating app</option>
+            <option value="friends" selected>Through friends</option>
+            <option value="work">Through work</option>
+            <option value="school">At school / college</option>
+            <option value="bar">At a bar / restaurant</option>
+            <option value="family">Through family</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <hr>
+        <div class="field">
+          <label>
+            <input type="checkbox" id="consent" checked>
+            I agree that my anonymous responses may be stored for analysis.
+          </label>
+        </div>
+
+        <button type="submit" class="button">Calculate My Probability</button>
+        <div class="status" id="save-status"></div>
+      </form>
+
+      <div class="panel result-panel" id="results-card">
+        <h2>Your Results</h2>
+        <div id="results">
+          <div class="placeholder">Choose your inputs, then calculate your probability.</div>
+        </div>
+        <div id="interpretation"></div>
+        <div class="source-note">
+          <p><em>Note: These probabilities are statistical estimates based on population-level data from the US. Every relationship is unique and these numbers do not determine your future.</em></p>
+          <p><em>Source: Rosenfeld, Thomas &amp; Hausen (2023), How Couples Meet and Stay Together, Stanford University.</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9LcE5-bLMpEJqwfX3ByPQDki9T7dooL_D7iDCrC0hKIuoOLgG9Ozs3THtTCLL0Moq0Q/exec";
+
+    const coef = {
+      intercept: 0.9323449,
+      live_together: -2.6513472,
+      rel_quality: 0.4712873,
+      same_college: -0.9283684,
+      times_married: -0.3807976,
+      education: -0.2013477
+    };
+
+    const rateW2 = 94 / 1467;
+    const rateW3Cumul = 133 / 1467;
+
+    const incomeChoices = {
+      us: [
+        ["1", "Under $10,000"],
+        ["2", "$10,000 - $25,000"],
+        ["3", "$25,000 - $50,000"],
+        ["4", "$50,000 - $75,000"],
+        ["5", "$75,000 - $100,000"],
+        ["6", "Over $100,000"]
+      ],
+      in: [
+        ["1", "Under Rs 8 lakh"],
+        ["2", "Rs 8 lakh - Rs 20 lakh"],
+        ["3", "Rs 20 lakh - Rs 40 lakh"],
+        ["4", "Rs 40 lakh - Rs 60 lakh"],
+        ["5", "Rs 60 lakh - Rs 80 lakh"],
+        ["6", "Over Rs 80 lakh"]
+      ]
+    };
+
+    function value(id) {
+      return document.getElementById(id).value;
+    }
+
+    function checked(name) {
+      return document.querySelector(`input[name="${name}"]:checked`).value;
+    }
+
+    function setIncomeOptions() {
+      const mode = checked("mode");
+      const income = document.getElementById("income");
+      const label = document.getElementById("income-label");
+      label.textContent = mode === "us" ? "Household income (USD)" : "Household income (INR)";
+      income.innerHTML = "";
+
+      incomeChoices[mode].forEach(([optionValue, text]) => {
+        const option = document.createElement("option");
+        option.value = optionValue;
+        option.textContent = text;
+        if (optionValue === "4") option.selected = true;
+        income.appendChild(option);
+      });
+    }
+
+    function updateRangeLabels() {
+      document.getElementById("age-value").textContent = value("age");
+      document.getElementById("duration-value").textContent = value("duration");
+      document.getElementById("age-when-met-value").textContent = value("age_when_met");
+    }
+
+    function probabilityFromInputs(inputs) {
+      const logit =
+        coef.intercept +
+        coef.live_together * inputs.live_together +
+        coef.rel_quality * inputs.rel_quality +
+        coef.same_college * inputs.same_college +
+        coef.times_married * inputs.times_married +
+        coef.education * inputs.education;
+
+      let p1 = 1 / (1 + Math.exp(-logit));
+      if (inputs.married === 0) p1 *= 1.15;
+      p1 = Math.max(0, Math.min(p1, 0.99));
+
+      const p2 = 1 - Math.pow(1 - p1, rateW3Cumul / rateW2);
+      const p5 = 1 - Math.pow(1 - p1, 3.5);
+
+      return { p1, p2, p5 };
+    }
+
+    function percent(x) {
+      return `${(x * 100).toFixed(1)}%`;
+    }
+
+    function collectInputs() {
+      return {
+        mode: checked("mode"),
+        age: Number(value("age")),
+        gender: Number(checked("gender")),
+        education: Number(value("education")),
+        income: Number(value("income")),
+        married: Number(checked("married")),
+        live_together: Number(checked("live_together")),
+        duration: Number(value("duration")),
+        age_when_met: Number(value("age_when_met")),
+        rel_quality: Number(value("rel_quality")),
+        sex_frequency: Number(value("sex_frequency")),
+        times_married: Number(value("times_married")),
+        infant_children: Number(checked("infant_children")),
+        same_college: Number(checked("same_college")),
+        same_city: Number(checked("same_city")),
+        how_met: value("how_met")
+      };
+    }
+
+    function renderResults(probs) {
+      document.getElementById("results").innerHTML = `
+        <div class="result-table">
+          <div class="result-row primary">
+            <div class="result-label">Within 1 year</div>
+            <div class="result-value">${percent(probs.p1)}</div>
+          </div>
+          <div class="result-row">
+            <div class="result-label">Within 2 years</div>
+            <div class="result-value">${percent(probs.p2)}</div>
+          </div>
+          <div class="result-row">
+            <div class="result-label">Within 5 years</div>
+            <div class="result-value">${percent(probs.p5)}</div>
+          </div>
+        </div>
+      `;
+
+      const risk = probs.p1 < 0.05 ? "low" : probs.p1 < 0.15 ? "moderate" : "high";
+      const messages = {
+        low: "Your relationship shows strong stability indicators. The data suggests a low risk of breakup.",
+        moderate: "Your relationship has some risk factors but also protective factors. Working on relationship quality is the single biggest thing you can do.",
+        high: "Several risk factors are present. Relationship quality and living together are the strongest predictors, so these are worth focusing on."
+      };
+
+      document.getElementById("interpretation").innerHTML = `
+        <div class="risk-box">
+          <span class="risk-pill risk-${risk}">${risk} risk</span>
+          <p style="margin-top: 8px; margin-bottom: 0;">${messages[risk]}</p>
+        </div>
+      `;
+    }
+
+    function saveSubmission(inputs, probs) {
+      const status = document.getElementById("save-status");
+
+      if (!document.getElementById("consent").checked) {
+        status.textContent = "Calculated only. Response was not saved.";
+        return;
+      }
+
+      if (!GOOGLE_SCRIPT_URL) {
+        status.textContent = "Calculated. Add your Google Apps Script URL to enable data collection.";
+        return;
+      }
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        ...inputs,
+        probability_1y: Number(probs.p1.toFixed(6)),
+        probability_2y: Number(probs.p2.toFixed(6)),
+        probability_5y: Number(probs.p5.toFixed(6))
+      };
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+        .then(() => {
+          status.textContent = "Calculated and anonymous response submitted.";
+        })
+        .catch(() => {
+          status.textContent = "Calculated, but response could not be submitted.";
+        });
+    }
+
+    document.querySelectorAll('input[name="mode"]').forEach((input) => {
+      input.addEventListener("change", setIncomeOptions);
+    });
+
+    ["age", "duration", "age_when_met"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateRangeLabels);
+    });
+
+    document.getElementById("calculator-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const inputs = collectInputs();
+      const probs = probabilityFromInputs(inputs);
+      renderResults(probs);
+      saveSubmission(inputs, probs);
+      document.getElementById("results-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    setIncomeOptions();
+    updateRangeLabels();
+  </script>
+</body>
+</html>
