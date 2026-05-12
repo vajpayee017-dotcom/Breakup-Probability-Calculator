@@ -424,7 +424,7 @@
   </div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9LcE5-bLMpEJqwfX3ByPQDki9T7dooL_D7iDCrC0hKIuoOLgG9Ozs3THtTCLL0Moq0Q/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3L-O2DWWx2RNMxz3Yb36GKt8WwX8pZ9IGBkaO8saw-IDWxjnl5UA_aqXsArnYZh_Ltg/exec";
 
     const coef = {
       intercept: 0.9323449,
@@ -459,6 +459,22 @@
 
     function value(id) {
       return document.getElementById(id).value;
+    }
+
+    function getVisitorId() {
+      let visitorId = localStorage.getItem("relationship_calculator_visitor_id");
+
+      if (!visitorId) {
+        if (crypto && crypto.randomUUID) {
+          visitorId = crypto.randomUUID();
+        } else {
+          visitorId = `visitor-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        }
+
+        localStorage.setItem("relationship_calculator_visitor_id", visitorId);
+      }
+
+      return visitorId;
     }
 
     function checked(name) {
@@ -579,6 +595,7 @@
 
       const payload = {
         timestamp: new Date().toISOString(),
+        visitor_id: getVisitorId(),
         ...inputs,
         probability_1y: Number(probs.p1.toFixed(6)),
         probability_2y: Number(probs.p2.toFixed(6)),
